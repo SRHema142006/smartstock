@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
+header { background: #1f3a5f; color: #fff; padding: 14px 24px; }
+header h1 { margin: 0; font-size: 20px; }
+nav { margin-top: 6px; }
+nav a { color: #cfe0f5; margin-right: 14px; text-decoration: none; font-size: 14px; }
+main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+
+.card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+.card h2 { margin-top: 0; }
+
+label { display: block; margin: 10px 0 4px; font-weight: bold; }
+input, select { width: 100%; padding: 8px; border: 1px solid #bbb; border-radius: 4px;
+    background: #fff; font-size: 14px; }
+
+button { padding: 8px 14px; border: 0; border-radius: 4px; cursor: pointer; color: #fff;
+    background: #1f3a5f; font-size: 14px; }
+button.secondary { background: #777; }
+button.danger { background: #c0392b; }
+button.edit { background: #2a7f62; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.actions { margin-top: 14px; display: flex; gap: 8px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.hint { color: #666; font-size: 13px; margin-top: 8px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e3e3e3; }
+th { background: #eef1f5; }
+.table-wrap { overflow-x: auto; }
+tr.low td { background: #fff7e0; }
+tr.inactive-row td { color: #999; }
+.search { margin-bottom: 12px; }
+
+.message { padding: 10px; border-radius: 4px; margin-bottom: 14px; display: none; }
+.message.error { display: block; background: #fdecea; color: #a12622; }
+.message.success { display: block; background: #e8f5ee; color: #1b6b45; }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; color: #fff; }
+.badge.expired { background: #c0392b; }
+.badge.soon { background: #e67e22; }
+.badge.inactive { background: #777; }
+.badge.ok { background: #2a7f62; }
+
+.line { display: grid; grid-template-columns: 3fr 1fr 1fr 1.5fr auto; gap: 8px;
+    margin-bottom: 8px; align-items: center; }
+.line.head { font-weight: bold; font-size: 13px; color: #555; margin-bottom: 4px; }
+.total { font-size: 18px; font-weight: bold; margin-top: 12px; }
+.details { background: #f8fafc; border: 1px solid #dde3ea; border-radius: 6px;
+    padding: 12px; margin-top: 12px; }

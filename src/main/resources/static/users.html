@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Users</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; padding: 24px; background: #f1f5f9; color: #0f172a; }
+        h2 { margin: 0 0 16px; }
+        .card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+        .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+        .field { display: flex; flex-direction: column; flex: 1; min-width: 200px; }
+        label { font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+        input { padding: 10px 12px; font-size: 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; outline: none; }
+        input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+        #addBtn { padding: 11px 22px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; }
+        #addBtn:hover { background: #1d4ed8; }
+        #addBtn:disabled { opacity: .7; cursor: wait; }
+        #msg { margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+        #msg.ok  { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+        #msg.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+        .hidden { display: none; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        th { background: #f8fafc; color: #475569; }
+        .badge { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+        .ADMIN { background: #dbeafe; color: #1d4ed8; }
+        .STAFF { background: #dcfce7; color: #15803d; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Add new staff</h2>
+    <div class="row">
+        <div class="field">
+            <label for="fname">Full name</label>
+            <input id="fname" type="text" autocomplete="off" placeholder="e.g. Rahul Sharma">
+        </div>
+        <div class="field">
+            <label for="uname">Username</label>
+            <input id="uname" type="text" autocomplete="off" placeholder="e.g. rahul">
+        </div>
+        <div class="field">
+            <label for="pw">Password</label>
+            <input id="pw" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+        </div>
+        <button id="addBtn">Add Staff</button>
+    </div>
+    <div id="msg" class="hidden"></div>
+</div>
+
+<div class="card">
+    <h2>All users</h2>
+    <table>
+        <thead><tr><th>ID</th><th>Full name</th><th>Username</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+    </table>
+</div>
+
+<script>
+    const $ = id => document.getElementById(id);
+
+    function show(text, ok) {
+        const m = $("msg");
+        m.textContent = text;
+        m.className = ok ? "ok" : "err";
+    }
+
+    async function loadUsers() {
+        const res = await fetch("/api/users", { credentials: "same-origin" });
+        if (!res.ok) { show("Could not load users.", false); return; }
+        const users = await res.json();
+        $("rows").innerHTML = "";
+        users.forEach(u => {
+            const tr = document.createElement("tr");
+            [u.id, u.fullName, u.username, u.role, u.active ? "Active" : "Inactive"].forEach(v => {
+                const td = document.createElement("td");
+                td.textContent = v;
+                tr.appendChild(td);
+            });
+            const act = document.createElement("td");
+            if (u.role !== "ADMIN") {
+                const b1 = document.createElement("button");
+                b1.textContent = u.active ? "Deactivate" : "Activate";
+                b1.onclick = () => setActive(u.id, !u.active);
+                act.appendChild(b1);
+            }
+            const b2 = document.createElement("button");
+            b2.textContent = "Reset Password";
+            b2.onclick = () => resetPw(u.id, u.username);
+            act.appendChild(b2);
+            tr.appendChild(act);
+            $("rows").appendChild(tr);
+        });
+    }
+
+    async function setActive(id, active) {
+        const res = await fetch("/api/users/" + id + "/active", {
+            method: "PUT", headers: { "Content-Type": "application/json" },
+            credentials: "same-origin", body: JSON.stringify({ active })
+        });
+        const data = await res.json().catch(() => ({}));
+        show(res.ok ? "User updated." : (data.error || "Failed."), res.ok);
+        loadUsers();
+    }
+
+    async function resetPw(id, name) {
+        const pw = prompt("New password for " + name + " (min 6 characters):");
+        if (!pw) return;
+        const res = await fetch("/api/users/" + id + "/password", {
+            method: "PUT", headers: { "Content-Type": "application/json" },
+            credentials: "same-origin", body: JSON.stringify({ password: pw })
+        });
+        const data = await res.json().catch(() => ({}));
+        show(res.ok ? "Password reset." : (data.error || "Failed."), res.ok);
+    }
+
+    async function addStaff() {
+        const btn = $("addBtn");
+        btn.disabled = true;
+        try {
+            const res = await fetch("/api/users", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({ fullName: $("fname").value, username: $("uname").value, password: $("pw").value })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+                show("Staff added successfully.", true);
+                $("fname").value = ""; $("uname").value = ""; $("pw").value = "";
+                loadUsers();
+            } else {
+                show(data.error || "Could not add staff.", false);
+            }
+        } catch (e) {
+            show("Cannot reach the server.", false);
+        }
+        btn.disabled = false;
+    }
+
+    $("addBtn").onclick = addStaff;
+    $("pw").addEventListener("keydown", e => { if (e.key === "Enter") addStaff(); });
+    loadUsers();
+</script>
+</body>
+</html>

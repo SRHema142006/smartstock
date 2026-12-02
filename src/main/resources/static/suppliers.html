@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Suppliers - SmartStock</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <h1>SmartStock - Supplier Management</h1>
+    <nav>
+        <a href="/categories.html">Categories</a>
+        <a href="/products.html">Products</a>
+        <a href="/suppliers.html">Suppliers</a>
+    </nav>
+</header>
+<main>
+    <div id="message" class="message"></div>
+
+    <div class="card">
+        <h2 id="formTitle">Add Supplier</h2>
+        <form id="supplierForm">
+            <input type="hidden" id="supplierId">
+            <div class="grid2">
+                <div>
+                    <label for="supplierName">Supplier Name *</label>
+                    <input type="text" id="supplierName" maxlength="150" required>
+                </div>
+                <div>
+                    <label for="phone">Phone (10 digits)</label>
+                    <input type="text" id="phone" maxlength="10" inputmode="numeric">
+                </div>
+                <div>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" maxlength="100">
+                </div>
+                <div>
+                    <label for="address">Address</label>
+                    <input type="text" id="address" maxlength="255">
+                </div>
+            </div>
+            <div class="actions">
+                <button type="submit">Save</button>
+                <button type="button" id="cancelBtn" class="secondary" style="display:none;">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>All Suppliers</h2>
+        <input type="text" id="search" class="search" placeholder="Search by name or phone...">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Address</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="supplierTable"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<script src="/js/suppliers.js"></script>
+</body>
+</html>

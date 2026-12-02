@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reports - SmartStock</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .controls { display: grid; grid-template-columns: 2fr 1fr 1fr auto auto; gap: 10px; align-items: end; }
+        tfoot td { font-weight: bold; background: #eef1f5; }
+        td.num, th.num { text-align: right; }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        @media (max-width: 800px) { .controls { grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+<header>
+    <h1>SmartStock - Reports and Analytics</h1>
+    <nav>
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/categories.html">Categories</a>
+        <a href="/products.html">Products</a>
+        <a href="/suppliers.html">Suppliers</a>
+        <a href="/purchases.html">Purchases</a>
+        <a href="/billing.html">Billing</a>
+        <a href="/reports.html">Reports</a>
+    </nav>
+</header>
+<main>
+    <div id="message" class="message"></div>
+
+    <div class="card">
+        <div class="controls">
+            <div>
+                <label for="reportType">Report</label>
+                <select id="reportType"></select>
+            </div>
+            <div>
+                <label for="fromDate">From</label>
+                <input type="date" id="fromDate">
+            </div>
+            <div>
+                <label for="toDate">To</label>
+                <input type="date" id="toDate">
+            </div>
+            <button type="button" id="runBtn">Run Report</button>
+            <button type="button" id="csvBtn" class="secondary" disabled>Download CSV</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 id="reportTitle">Report</h2>
+        <p class="hint" id="reportNote"></p>
+        <div class="table-wrap">
+            <table>
+                <thead id="reportHead"></thead>
+                <tbody id="reportBody"></tbody>
+                <tfoot id="reportFoot"></tfoot>
+            </table>
+        </div>
+    </div>
+</main>
+<script src="/js/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Categories - SmartStock</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <h1>SmartStock - Category Management</h1>
+    <nav>
+        <a href="/categories.html">Categories</a>
+        <a href="/products.html">Products</a>
+        <a href="/suppliers.html">Suppliers</a>
+        <a href="/purchases.html">Purchases</a>
+    </nav>
+</header>
+<main>
+    <div id="message" class="message"></div>
+
+    <div class="card">
+        <h2 id="formTitle">Add Category</h2>
+        <form id="categoryForm">
+            <input type="hidden" id="categoryId">
+            <label for="categoryName">Category Name *</label>
+            <input type="text" id="categoryName" maxlength="100" required>
+            <label for="description">Description</label>
+            <input type="text" id="description" maxlength="255">
+            <div class="actions">
+                <button type="submit" id="saveBtn">Save</button>
+                <button type="button" id="cancelBtn" class="secondary" style="display:none;">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>All Categories</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr><th>ID</th><th>Name</th><th>Description</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="categoryTable"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<script src="/js/categories.js"></script>
+</body>
+</html>

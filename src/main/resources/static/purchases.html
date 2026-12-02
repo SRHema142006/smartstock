@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Purchases - SmartStock</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .line { display: grid; grid-template-columns: 3fr 1fr 1fr 1.5fr auto; gap: 8px;
+            margin-bottom: 8px; align-items: center; }
+        .line.head { font-weight: bold; font-size: 13px; color: #555; margin-bottom: 4px; }
+        .total { font-size: 18px; font-weight: bold; margin-top: 12px; }
+        .details { background: #f8fafc; border: 1px solid #dde3ea; border-radius: 6px;
+            padding: 12px; margin-top: 12px; }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        main { max-width: 1000px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>SmartStock - Purchase Management</h1>
+    <nav>
+        <a href="/categories.html">Categories</a>
+        <a href="/products.html">Products</a>
+        <a href="/suppliers.html">Suppliers</a>
+        <a href="/purchases.html">Purchases</a>
+    </nav>
+</header>
+<main>
+    <div id="message" class="message"></div>
+
+    <div class="card">
+        <h2>New Purchase (Stock In)</h2>
+        <label for="supplierId">Supplier *</label>
+        <select id="supplierId"></select>
+
+        <h3>Products</h3>
+        <div class="line head">
+            <div>Product</div><div>Quantity</div><div>Unit Cost</div><div>New Expiry (optional)</div><div></div>
+        </div>
+        <div id="lines"></div>
+        <button type="button" id="addLineBtn" class="secondary">+ Add Product</button>
+
+        <div class="total">Total: <span id="grandTotal">0.00</span></div>
+        <p class="hint">Stock is raised automatically when the purchase is saved.</p>
+        <div class="actions">
+            <button type="button" id="saveBtn">Save Purchase</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Purchase History</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr><th>ID</th><th>Date</th><th>Supplier</th><th>Items</th><th>Total</th><th></th></tr>
+                </thead>
+                <tbody id="purchaseTable"></tbody>
+            </table>
+        </div>
+        <div id="details"></div>
+    </div>
+</main>
+<script src="/js/purchases.js"></script>
+</body>
+</html>
